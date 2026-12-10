@@ -5,10 +5,10 @@
 (function () {
   'use strict';
 
-  var GA4_ID = '';                 // GA4 measurement ID, like G-XXXXXXXXXX
-  var GOOGLE_ADS_ID = '';          // Google Ads tag ID, like AW-XXXXXXXXX
-  var LEAD_CONVERSION_LABEL = '';  // the label from the Ads "Lead" conversion action
-  var META_PIXEL_ID = '';          // Meta Pixel ID, digits only
+  var GA4_ID = 'G-HY8HTLE85W';                 // GA4 measurement ID, like G-XXXXXXXXXX
+  var GOOGLE_ADS_ID = 'AW-964342035';          // Google Ads tag ID, like AW-XXXXXXXXX
+  var LEAD_CONVERSION_LABEL = 'MFxPCL2iuMkdEJPi6ssD';  // the label from the Ads "Lead" conversion action
+  var META_PIXEL_ID = '2141864846450966';          // Meta Pixel ID, digits only
 
   var hasGoogle = !!(GA4_ID || GOOGLE_ADS_ID);
   var hasMeta = !!META_PIXEL_ID;
@@ -67,7 +67,7 @@
     lead: function () {
       if (!loaded) return;
       if (window.gtag) {
-        if (GOOGLE_ADS_ID && LEAD_CONVERSION_LABEL) window.gtag('event', 'conversion', { send_to: GOOGLE_ADS_ID + '/' + LEAD_CONVERSION_LABEL });
+        if (GOOGLE_ADS_ID && LEAD_CONVERSION_LABEL) window.gtag('event', 'conversion', { send_to: GOOGLE_ADS_ID + '/' + LEAD_CONVERSION_LABEL, value: 1.0, currency: 'AUD' });
         if (GA4_ID) window.gtag('event', 'generate_lead');
       }
       if (window.fbq) window.fbq('track', 'Lead');
