@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capture | dkvb.dev</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="
+  default-src 'self';
+  script-src 'self' 'unsafe-inline';
+  style-src 'self' 'unsafe-inline';
+  font-src 'self';
+  img-src 'self' data:;
+  frame-src 'self';
+  base-uri 'self';
+  object-src 'none';
+">
+<link rel="stylesheet" href="assets/fonts/lumen-fonts.css">
+<link rel="stylesheet" href="assets/tokens.css">
+<style>
+  /* A frame for screen-recording the site as a phone shows it, for Meta ad creative.
+     Record only the framed area (Windows: Win+Shift+R in Snipping Tool, or an OBS window crop). */
+  body { margin: 0; min-height: 100vh; background: #111; color: var(--color-ink); font-family: var(--font-body); display: grid; grid-template-columns: 260px 1fr; }
+  .controls { padding: 24px; display: grid; gap: 18px; align-content: start; background: var(--color-paper); border-right: 1px solid var(--color-rule); }
+  .controls h1 { margin: 0; font: 700 1.5rem/1.1 var(--font-display); }
+  .controls p { margin: 0; font-size: 0.875rem; color: var(--color-ink-2); }
+  label { display: grid; gap: 6px; font-size: 0.875rem; color: var(--color-ink-2); }
+  select, input[type="range"], button { font: inherit; }
+  select { min-height: 40px; padding: 0 10px; background: var(--color-paper-2); color: var(--color-ink); border: 1px solid var(--color-muted); border-radius: 4px; }
+  button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 4px; background: var(--color-accent); color: var(--color-accent-ink); font-weight: 700; cursor: pointer; }
+  button.secondary { background: transparent; color: var(--color-ink); border: 1px solid var(--color-muted); }
+  .stage { display: grid; place-items: center; padding: 24px; overflow: hidden; }
+  .frame { position: relative; overflow: hidden; background: var(--color-paper); }
+  .frame iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; }
+</style>
+</head>
+<body>
+<div class="controls">
+  <h1>Capture</h1>
+  <p>Shows a page at phone width with no cookie banner, pop-up or tracking, sized for ads. Record just the frame.</p>
+  <label>Page
+    <select id="page">
+      <option value="website.html">Business website offer</option>
+      <option value="sugar-industry.html">Sugar industry</option>
+      <option value="index.html">Home</option>
+      <option value="before-after.html?format=story">Before and after mockup</option>
+    </select>
+  </label>
+  <label>Shape
+    <select id="shape">
+      <option value="story">9:16 (Reels and Stories)</option>
+      <option value="square">1:1 (Feed)</option>
+    </select>
+  </label>
+  <label>Scroll speed <input type="range" id="speed" min="20" max="200" value="70"></label>
+  <button type="button" id="play">Start scrolling</button>
+  <button type="button" class="secondary" id="reset">Back to top</button>
+</div>
+<div class="stage"><div class="frame" id="frame"><iframe id="view" title="Page being captured"></iframe></div></div>
+<script>
+  // The page renders at a real phone width (390px) and is scaled up to fill the frame, so it uses the phone layout.
+  var PHONE_WIDTH = 390;
+  var SHAPES = { story: [9, 16], square: [1, 1] };
+  var frame = document.getElementById('frame'), view = document.getElementById('view');
+  var pageSel = document.getElementById('page'), shapeSel = document.getElementById('shape');
+  var speed = document.getElementById('speed'), play = document.getElementById('play');
+  var playing = false, lastT = 0, carry = 0;
+
+  function layout() {
+    var r = SHAPES[shapeSel.value];
+    var stage = document.querySelector('.stage');
+    var maxW = stage.clientWidth - 48, maxH = stage.clientHeight - 48;
+    var w = Math.min(maxW, maxH * r[0] / r[1]), h = w * r[1] / r[0];
+    var scale = w / PHONE_WIDTH;
+    frame.style.width = w + 'px'; frame.style.height = h + 'px';
+    view.style.width = PHONE_WIDTH + 'px'; view.style.height = (h / scale) + 'px';
+    view.style.transform = 'scale(' + scale + ')';
+  }
+  function load() {
+    var src = pageSel.value;
+    view.src = src + (src.indexOf('?') < 0 ? '?capture' : '&capture');
+    stop();
+  }
+  function stop() { playing = false; play.textContent = 'Start scrolling'; }
+  function tick(t) {
+    if (!playing) return;
+    var win = view.contentWindow;
+    var dt = lastT ? (t - lastT) / 1000 : 0; lastT = t;
+    carry += dt * Number(speed.value);
+    var step = Math.floor(carry); carry -= step;
+    win.scrollBy(0, step);
+    if (win.scrollY + win.innerHeight >= win.document.documentElement.scrollHeight - 2) { stop(); return; }
+    requestAnimationFrame(tick);
+  }
+  play.addEventListener('click', function () {
+    if (playing) { stop(); return; }
+    playing = true; lastT = 0; play.textContent = 'Pause scrolling';
+    requestAnimationFrame(tick);
+  });
+  document.getElementById('reset').addEventListener('click', function () { stop(); view.contentWindow.scrollTo(0, 0); });
+  // The framed page's scrollbar would show in the recording, so hide it (same origin, so this is allowed).
+  view.addEventListener('load', function () {
+    var st = view.contentDocument.createElement('style');
+    st.textContent = 'html { scrollbar-width: none; } html::-webkit-scrollbar { display: none; }';
+    view.contentDocument.head.appendChild(st);
+  });
+  pageSel.addEventListener('change', load);
+  shapeSel.addEventListener('change', layout);
+  window.addEventListener('resize', layout);
+  layout(); load();
+</script>
+</body>
+</html>

@@ -221,6 +221,7 @@
 
   // Wait for the cookie banner to be answered so the two never stack.
   function start() {
+    if (/[?&]capture\b/.test(location.search)) return; // screen-recording mode: no pop-ups
     if (forced || !window.dkvbConsent) arm();
     else window.dkvbConsent.onDecided(function () { arm(); });
   }

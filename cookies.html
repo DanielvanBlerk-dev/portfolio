@@ -13,11 +13,12 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="
   default-src 'self';
-  script-src 'self';
+  script-src 'self' https://www.googletagmanager.com https://www.googleadservices.com https://*.doubleclick.net https://www.google.com https://connect.facebook.net;
   style-src 'self';
   font-src 'self';
-  img-src 'self' data:;
-  connect-src 'self';
+  img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.doubleclick.net https://www.googleadservices.com https://www.google.com https://www.google.com.au https://www.facebook.com;
+  connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.doubleclick.net https://www.googleadservices.com https://www.google.com https://www.google.com.au https://pagead2.googlesyndication.com https://www.facebook.com https://connect.facebook.net;
+  frame-src https://td.doubleclick.net https://www.googletagmanager.com;
   base-uri 'self';
   object-src 'none';
   form-action 'self';
@@ -48,7 +49,7 @@
 <section class="hero" id="hero">
   <div class="container">
     <h1>Cookie Policy</h1>
-    <p class="updated">Last updated: 7 November 2026</p>
+    <p class="updated">Last updated: 10 December 2026</p>
   </div>
 </section>
 
@@ -65,9 +66,10 @@
     </ol>
   </nav>
     <div class="doc-body">
-      <div class="doc-intro">Dkvb.dev sets <strong>no cookies</strong> and runs no analytics or advertising
-    trackers. It stores at most two small notes in your browser’s local storage: your privacy choice, and (only if you
-    accept) a reminder so the mailing-list pop-up doesn’t keep reappearing.
+      <div class="doc-intro">If you choose <strong>Essential only</strong>, dkvb.dev sets no cookies and stores
+    one small note: your privacy choice. If you choose <strong>Accept</strong>, the site also runs Google Analytics,
+    Google Ads conversion tracking and the Meta Pixel, which set the cookies listed below, and remembers when you’ve
+    closed the mailing-list pop-up.
   </div>
       <h2 id="what">1. Cookies and similar technologies</h2>
   <p>Cookies are small files a website saves in your browser. “Local storage” and “session storage” are similar
@@ -87,11 +89,26 @@
         Session: until you close the tab.</td></tr>
     </tbody>
   </table></div>
-  <p>Nothing stored identifies you, and none of it is shared with anyone.</p>
+  <p>Those two notes don’t identify you and aren’t shared with anyone.</p>
+  <h3>Set by Google and Meta, only if you accept</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Name</th><th>Set by</th><th>Purpose</th><th>Category</th><th>Kept for</th></tr></thead>
+    <tbody>
+      <tr><td><code>_ga</code>, <code>_ga_*</code></td><td>Google Analytics</td><td>Tells visits apart so visits and
+        pages can be counted</td><td>Analytics</td><td>2 years</td></tr>
+      <tr><td><code>_gcl_au</code>, <code>_gcl_aw</code></td><td>Google Ads</td><td>Links an enquiry to the Google ad
+        click that led to it</td><td>Advertising</td><td>90 days</td></tr>
+      <tr><td><code>_fbp</code>, <code>_fbc</code></td><td>Meta Pixel</td><td>Links visits and enquiries to Facebook and
+        Instagram ads, and lets dkvb.dev ads be shown to past visitors</td><td>Advertising</td><td>90 days</td></tr>
+    </tbody>
+  </table></div>
+  <p>Google and Meta may also read cookies they’ve set on their own websites, for example if you’re signed in to a
+  Google, Facebook or Instagram account.</p>
 
   <h2 id="third">3. Third parties</h2>
-  <p>No third-party scripts, embeds, fonts, analytics, maps, videos or social-media widgets load on this site, so no
-  third party can set cookies through it. All fonts are hosted on dkvb.dev itself.</p>
+  <p>The only third-party scripts are Google’s tag (for Google Analytics and Google Ads) and the Meta Pixel, and they
+  load only after you choose “Accept”. There are no embeds, maps, videos or social-media widgets, and all fonts are
+  hosted on dkvb.dev itself.</p>
   <ul>
     <li><strong>Formspree:</strong> when you submit a form, your browser sends the form data to Formspree. The site’s
     request doesn’t send or receive cookies.</li>
@@ -102,12 +119,13 @@
   <h2 id="choices">4. Your choices</h2>
   <p>When you first visit, a banner asks for your choice. You can change it at any time:</p>
   <button type="button" class="btn btn--secondary btn-inline" data-cookie-settings>Open cookie settings</button>
-  <p class="after-btn">You can also clear or block site storage in your browser settings. The site works fully
+  <p class="after-btn">Switching to “Essential only” stops the Google and Meta tags and clears the cookies they set
+  on dkvb.dev. You can also clear or block cookies and site storage in your browser settings. The site works fully
   either way.</p>
 
   <h2 id="changes">5. Changes</h2>
-  <p>If I ever add analytics or any other non-essential technology, I’ll update this page and ask for your consent
-  before it runs. Questions: <a href="mailto:dkvb.dev@gmail.com">dkvb.dev@gmail.com</a>. See also the <a href="privacy.html">Privacy Policy</a>.</p>
+  <p>If I add any other non-essential technology, I’ll update this page and ask for your consent again before it
+  runs. Questions: <a href="mailto:dkvb.dev@gmail.com">dkvb.dev@gmail.com</a>. See also the <a href="privacy.html">Privacy Policy</a>.</p>
     </div>
   </div>
 </section>
@@ -121,6 +139,7 @@
         <li><a href="https://github.com/DanielvanBlerk-dev" target="_blank" rel="noopener noreferrer">GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/daniel-van-blerk-b03007448/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
         <li><a href="sugar-industry.html">Sugar industry</a></li>
+        <li><a href="website.html">Business website package</a></li>
       </ul>
       <ul class="footer-legal" aria-label="Legal">
         <li><a href="privacy.html">Privacy</a></li>
@@ -134,6 +153,7 @@
   </div>
 </footer>
 
+<script src="assets/tracking.js" defer></script>
 <script src="assets/site.js" defer></script>
 </body>
 </html>

@@ -13,11 +13,12 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="
   default-src 'self';
-  script-src 'self';
+  script-src 'self' https://www.googletagmanager.com https://www.googleadservices.com https://*.doubleclick.net https://www.google.com https://connect.facebook.net;
   style-src 'self';
   font-src 'self';
-  img-src 'self' data:;
-  connect-src 'self';
+  img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.doubleclick.net https://www.googleadservices.com https://www.google.com https://www.google.com.au https://www.facebook.com;
+  connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.doubleclick.net https://www.googleadservices.com https://www.google.com https://www.google.com.au https://pagead2.googlesyndication.com https://www.facebook.com https://connect.facebook.net;
+  frame-src https://td.doubleclick.net https://www.googletagmanager.com;
   base-uri 'self';
   object-src 'none';
   form-action 'self';
@@ -48,7 +49,7 @@
 <section class="hero" id="hero">
   <div class="container">
     <h1>Terms & Conditions</h1>
-    <p class="updated">Last updated: 7 November 2026</p>
+    <p class="updated">Last updated: 10 December 2026</p>
   </div>
 </section>
 
@@ -103,7 +104,7 @@
 
   <h2 id="quotes">4. Quotes and pricing</h2>
   <ul>
-    <li>Prices on the site are in Australian dollars and are indicative starting points, not fixed offers.</li>
+    <li>Prices on the site are in Australian dollars and are indicative starting points, not fixed offers. The one exception is the <a href="website.html">Business Website package</a>: A$1,490 fixed for the scope described on its page, with a 50% deposit to start and the balance on launch.</li>
     <li>Every project gets a written quote setting out the scope, deliverables, number of revision rounds, timeline,
     price and payment schedule. Quotes are valid for 30 days unless they say otherwise.</li>
     <li>Your quote states whether GST applies.</li>
@@ -194,6 +195,7 @@
         <li><a href="https://github.com/DanielvanBlerk-dev" target="_blank" rel="noopener noreferrer">GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/daniel-van-blerk-b03007448/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
         <li><a href="sugar-industry.html">Sugar industry</a></li>
+        <li><a href="website.html">Business website package</a></li>
       </ul>
       <ul class="footer-legal" aria-label="Legal">
         <li><a href="privacy.html">Privacy</a></li>
@@ -207,6 +209,7 @@
   </div>
 </footer>
 
+<script src="assets/tracking.js" defer></script>
 <script src="assets/site.js" defer></script>
 </body>
 </html>

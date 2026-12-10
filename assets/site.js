@@ -3,12 +3,14 @@
   'use strict';
 
   /* ── Consent ───────────────────────────────────────────────────────────
-     The site sets no cookies and runs no analytics or advertising trackers.
-     The only optional browser storage is the mailing-list pop-up remembering
-     that you closed it or signed up. "Essential only" keeps that memory for
-     the current tab session only. Your choice itself is stored as essential. */
+     "Accept" allows the optional extras: the mailing-list pop-up remembering
+     that you closed it, and, once tracking.js has IDs filled in, Google
+     Analytics, Google Ads and the Meta Pixel. "Essential only" allows none of
+     them. Your choice itself is stored as essential. */
   var KEY = 'dkvb-consent';
-  var VERSION = 1;
+  var tagsActive = !!(window.dkvbTags && window.dkvbTags.active);
+  // A choice made before the ad tags existed covered less, so ask those visitors again.
+  var VERSION = tagsActive ? 2 : 1;
   var listeners = [];
 
   function readChoice() {
@@ -33,6 +35,7 @@
       try { localStorage.removeItem('dkvb-ml'); } catch (e) {}
     }
     hideBanner();
+    document.dispatchEvent(new CustomEvent('dkvb:consent', { detail: pref }));
     var l = listeners; listeners = [];
     l.forEach(function (cb) { cb(pref); });
   }
@@ -46,8 +49,12 @@
     banner.hidden = true;
     banner.innerHTML =
       '<h2>Your privacy choices</h2>' +
-      '<p>This site uses no tracking or advertising cookies. With your OK, it saves a small note in your browser so the ' +
-      'mailing-list pop-up doesn’t keep reappearing. <a href="cookies.html">Cookie Policy</a></p>' +
+      (tagsActive
+        ? '<p>With your OK, this site uses Google Analytics, Google Ads and the Meta Pixel to count visits and see which ads ' +
+          'bring enquiries, and remembers when you’ve closed the mailing-list pop-up. Choose “Essential only” and none of that runs. ' +
+          '<a href="cookies.html">Cookie Policy</a></p>'
+        : '<p>This site uses no tracking or advertising cookies. With your OK, it saves a small note in your browser so the ' +
+          'mailing-list pop-up doesn’t keep reappearing. <a href="cookies.html">Cookie Policy</a></p>') +
       '<p class="cc-status" aria-live="polite"></p>' +
       '<div class="cc-actions">' +
       '<button type="button" class="cc-accept">Accept</button>' +
@@ -190,7 +197,8 @@
     document.querySelectorAll('[data-cookie-settings]').forEach(function (b) {
       b.addEventListener('click', function () { showBanner(true); });
     });
-    if (!choice) showBanner();
+    // capture mode (?capture) is for screen-recording ads, so it stays clean of overlays
+    if (!choice && !/[?&]capture\b/.test(location.search)) showBanner();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

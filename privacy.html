@@ -13,11 +13,12 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="
   default-src 'self';
-  script-src 'self';
+  script-src 'self' https://www.googletagmanager.com https://www.googleadservices.com https://*.doubleclick.net https://www.google.com https://connect.facebook.net;
   style-src 'self';
   font-src 'self';
-  img-src 'self' data:;
-  connect-src 'self';
+  img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.doubleclick.net https://www.googleadservices.com https://www.google.com https://www.google.com.au https://www.facebook.com;
+  connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.doubleclick.net https://www.googleadservices.com https://www.google.com https://www.google.com.au https://pagead2.googlesyndication.com https://www.facebook.com https://connect.facebook.net;
+  frame-src https://td.doubleclick.net https://www.googletagmanager.com;
   base-uri 'self';
   object-src 'none';
   form-action 'self';
@@ -48,7 +49,7 @@
 <section class="hero" id="hero">
   <div class="container">
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: 7 November 2026</p>
+    <p class="updated">Last updated: 10 December 2026</p>
   </div>
 </section>
 
@@ -71,9 +72,10 @@
     </ol>
   </nav>
     <div class="doc-body">
-      <div class="doc-intro">I only collect what you choose to send me: your name, email and message when you
-    make an enquiry, and your email if you join the mailing list. There are no analytics, no advertising trackers and no
-    tracking cookies. I never sell your information. You can ask me to see, correct or delete it at any time.
+      <div class="doc-intro">I collect what you choose to send me: your name and contact details when you make an
+    enquiry, and your email if you join the mailing list. If you accept cookies, the site also uses Google Analytics,
+    Google Ads and the Meta Pixel to count visits and see which ads bring enquiries. Choose “Essential only” and none of
+    that runs. I never sell your information. You can ask me to see, correct or delete it at any time.
   </div>
       <h2 id="who">1. Who I am</h2>
   <p>dkvb.dev is the freelance web and app development business of Daniel van Blerk, a sole trader based in the Herbert
@@ -86,8 +88,13 @@
   <h2 id="collect">2. What I collect</h2>
   <h3>Information you give me</h3>
   <ul>
-    <li><strong>Enquiry forms:</strong> your name, email address and message. Optionally, the service, project type,
-    industry, business type or budget range you select, and whether you ticked the mailing-list box.</li>
+    <li><strong>Enquiry forms:</strong> your name, your email address or mobile number, and your message. Depending on
+    the form, also your business name, whether you have a website, and the service, project type, industry, business
+    type or budget range you select, and whether you ticked the mailing-list box. If you arrived from an ad, the form
+    also sends the ad’s campaign tags and click ID (<code>utm_source</code>, <code>utm_medium</code>,
+    <code>utm_campaign</code>, <code>gclid</code>, <code>fbclid</code>), so I know which ad you came from.</li>
+    <li><strong>Facebook and Instagram lead forms:</strong> if you fill in a dkvb.dev form inside a Facebook or
+    Instagram ad, Meta passes me the answers you give there, such as your business type, budget and contact details.</li>
     <li><strong>Mailing list:</strong> your email address and the date you signed up.</li>
     <li><strong>Clients:</strong> if we work together, the details needed to quote, deliver and invoice the work, such as
     business name, contact details, project materials and payment records.</li>
@@ -101,15 +108,21 @@
     entered plus technical data such as your IP address, which it uses to deliver the message and filter spam.</li>
     <li><strong>Browser storage:</strong> a small note in your browser that remembers your privacy choice and, if you
     allow it, whether you’ve closed the mailing-list pop-up. See the <a href="cookies.html">Cookie Policy</a>.</li>
+    <li><strong>Analytics and advertising, only if you accept:</strong> Google Analytics, Google Ads conversion
+    tracking and the Meta Pixel. They record the pages you view, the ad or link you arrived from, your device and
+    browser, your approximate location (worked out from your IP address) and whether you sent an enquiry. Google and
+    Meta use cookies and similar identifiers to do this, and may link the visit to a Google, Facebook or Instagram
+    account you’re signed in to. I see this as totals and trends, not as a record of you by name.</li>
   </ul>
-  <p>I don’t use analytics, advertising pixels, social-media trackers or fingerprinting, and I don’t collect sensitive
-  information. Please don’t include sensitive information (for example health or financial details) in a message.</p>
+  <p>I don’t use fingerprinting, and I don’t collect sensitive information. Please don’t include sensitive information (for example health or financial details) in a message.</p>
   <p>You can contact me without giving your real name if you prefer, but I’ll need a working email address to reply.</p>
 
   <h2 id="use">3. How I use it</h2>
   <ul>
     <li>To reply to your enquiry and prepare a quote (GDPR basis: steps at your request before entering a contract).</li>
     <li>To deliver, support and invoice work for clients (contract and legal obligations).</li>
+    <li>To see which ads and pages lead to enquiries, and to show dkvb.dev ads on Google, Facebook and Instagram to
+    people who have visited the site, only if you accepted cookies (consent).</li>
     <li>To send the dkvb.dev mailing list, only if you opted in (consent). Every email identifies me and includes a
     working unsubscribe link, as required by the <em>Spam Act 2003</em> (Cth).</li>
     <li>To keep the site and forms secure and free of spam (legitimate interests).</li>
@@ -124,6 +137,8 @@
       <tr><td>Formspree</td><td>Receiving website form submissions and forwarding them to my inbox</td><td>United States</td></tr>
       <tr><td>Google (Gmail)</td><td>My business email, where enquiries arrive and replies are sent</td><td>United States and other countries</td></tr>
       <tr><td>GitHub (GitHub Pages)</td><td>Hosting the website</td><td>United States</td></tr>
+      <tr><td>Google (Google Analytics, Google Ads)</td><td>Counting visits and measuring which Google ads bring enquiries, only if you accept cookies</td><td>United States and other countries</td></tr>
+      <tr><td>Meta (Meta Pixel, Facebook and Instagram ads)</td><td>Measuring which Facebook and Instagram ads bring enquiries, showing ads to past visitors, and lead forms you fill in inside Meta’s apps</td><td>United States and other countries</td></tr>
     </tbody>
   </table></div>
   <p>Because these providers are overseas, your information may be stored or processed outside Australia. I choose
@@ -136,12 +151,15 @@
   <ul>
     <li>Enquiries that don’t go ahead: deleted within 2 years of our last contact, or sooner on request.</li>
     <li>Client and invoicing records: kept for 5 years, as required by Australian tax record-keeping law.</li>
+    <li>Analytics data: kept in Google Analytics for 14 months, then deleted. Google and Meta keep advertising data
+    under their own policies.</li>
     <li>Mailing list: until you unsubscribe. After that, I keep your email on a suppression list so you aren’t
     re-added by mistake.</li>
   </ul>
 
   <h2 id="security">6. Security</h2>
-  <p>The site is served only over HTTPS, uses a strict Content Security Policy, and loads no third-party scripts. I take
+  <p>The site is served only over HTTPS, uses a strict Content Security Policy, and loads third-party scripts only for analytics and advertising, and only
+  after you accept them. I take
   reasonable steps to protect the information I hold, and I’m the only person with access to it. No system is perfectly secure.
   If a data breach is likely to cause you serious harm, I’ll notify you and, where required, the Office of the
   Australian Information Commissioner (OAIC).</p>
@@ -152,7 +170,9 @@
     <li><strong>Deletion:</strong> ask me to delete your information, unless I have to keep it by law.</li>
     <li><strong>Unsubscribe:</strong> use the link in any mailing-list email, or email me. I’ll process it within
     5 business days.</li>
-    <li><strong>Withdraw consent:</strong> at any time, without affecting anything done before you withdrew it.</li>
+    <li><strong>Withdraw consent:</strong> at any time, without affecting anything done before you withdrew it. For
+    analytics and advertising, choose “Essential only” in <button type="button" class="btn-inline-link" data-cookie-settings>cookie settings</button>.
+    You can also manage the ads you see in your Google and Meta account settings.</li>
     <li><strong>EU/UK visitors</strong> may also object to or restrict processing, ask for data portability, and
     complain to their local data protection authority.</li>
   </ul>
@@ -187,6 +207,7 @@
         <li><a href="https://github.com/DanielvanBlerk-dev" target="_blank" rel="noopener noreferrer">GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/daniel-van-blerk-b03007448/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
         <li><a href="sugar-industry.html">Sugar industry</a></li>
+        <li><a href="website.html">Business website package</a></li>
       </ul>
       <ul class="footer-legal" aria-label="Legal">
         <li><a href="privacy.html" aria-current="page">Privacy</a></li>
@@ -200,6 +221,7 @@
   </div>
 </footer>
 
+<script src="assets/tracking.js" defer></script>
 <script src="assets/site.js" defer></script>
 </body>
 </html>

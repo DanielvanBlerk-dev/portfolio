@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Before and after | dkvb.dev</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="
+  default-src 'self';
+  script-src 'self' 'unsafe-inline';
+  style-src 'self' 'unsafe-inline';
+  font-src 'self';
+  img-src 'self' data:;
+  base-uri 'self';
+  object-src 'none';
+">
+<link rel="stylesheet" href="assets/fonts/lumen-fonts.css">
+<link rel="stylesheet" href="assets/tokens.css">
+<style>
+  /* Ad creative for Meta: a made-up harvesting business's old site next to the site I'd build it.
+     ?format=square is 1080x1080 (feed), ?format=story is 1080x1920 (Reels and Stories).
+     Screenshot it at exactly that size; the footer line says it's a concept, so the ad isn't passed off as client work. */
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--color-paper); }
+  .canvas { width: 1080px; height: 1080px; padding: 56px; display: grid; grid-template-rows: auto 1fr auto; gap: 36px; color: var(--color-ink); font-family: var(--font-body); background: var(--color-paper); }
+  .story .canvas { height: 1920px; padding: 72px 64px; gap: 48px; }
+  .title { font: 700 64px/1 var(--font-display); letter-spacing: -0.01em; margin: 0; }
+  .title span { color: var(--color-accent); }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; min-height: 0; }
+  .story .pair { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; gap: 40px; }
+  .panel { display: grid; grid-template-rows: auto 1fr; gap: 14px; min-height: 0; }
+  .tag { font: 700 30px/1 var(--font-display); }
+  .tag--before { color: var(--color-muted); }
+  .tag--after { color: var(--color-accent); }
+  .screen { overflow: hidden; border-radius: 10px; border: 2px solid var(--color-rule-2); }
+  .foot { display: flex; justify-content: space-between; align-items: end; gap: 24px; }
+  .offer { font: 700 40px/1.1 var(--font-display); margin: 0; }
+  .offer small { display: block; margin-top: 10px; font: 400 26px/1.2 var(--font-body); color: var(--color-ink-2); }
+  .site { font: 700 34px/1 var(--font-display); white-space: nowrap; }
+  .note { grid-column: 1 / -1; margin: 0; font-size: 18px; color: var(--color-muted); }
+
+  /* the "before": a dated, cramped site, the kind a lot of small businesses still have */
+  .old { height: 100%; background: #f2f2e6; font-family: "Times New Roman", Times, serif; color: #222; padding: 18px; text-align: center; }
+  .old h3 { margin: 0 0 6px; font-size: 34px; color: #1a3d8f; text-decoration: underline; }
+  .old .welcome { margin: 0 0 14px; font-size: 17px; color: #a01010; font-style: italic; }
+  .old .bar { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; font-size: 15px; }
+  .old .bar a { color: #1a3d8f; }
+  .old .img { height: 110px; margin: 0 auto 12px; max-width: 80%; border: 2px inset #999; background: repeating-linear-gradient(45deg, #ddd 0 8px, #ccc 8px 16px); display: grid; place-items: center; font-size: 14px; color: #666; }
+  .old p { margin: 0 0 10px; font-size: 14px; line-height: 1.35; text-align: left; }
+  .old .construction { display: inline-block; margin-top: 4px; padding: 4px 10px; background: #ffde3b; border: 2px dashed #000; font-size: 14px; font-weight: bold; }
+  .old .counter { margin-top: 10px; font-size: 12px; color: #555; }
+
+  /* the "after": clean, phone-first, one clear thing to do */
+  .new { height: 100%; background: #f6f3ea; color: #1d2a1f; font-family: var(--font-body); display: grid; grid-template-rows: auto auto 1fr; }
+  .new .nav { display: flex; justify-content: space-between; align-items: center; padding: 18px 24px; border-bottom: 1px solid #dcd6c4; font-size: 15px; }
+  .new .nav b { font: 700 20px/1 var(--font-display); }
+  .new .hero { padding: 28px 24px 20px; }
+  .new .hero h3 { margin: 0 0 10px; font: 700 40px/1.02 var(--font-display); max-width: 14ch; }
+  .new .hero p { margin: 0 0 18px; font-size: 17px; line-height: 1.4; color: #3b4a3d; max-width: 34ch; }
+  .new .cta { display: inline-block; padding: 12px 20px; border-radius: 6px; background: #2f5d3a; color: #fff; font-weight: 700; font-size: 16px; }
+  .new .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 0 24px 24px; align-content: start; }
+  .new .card { padding: 14px; border-radius: 8px; background: #fff; border: 1px solid #e3dece; font-size: 14px; line-height: 1.3; }
+  .new .card b { display: block; margin-bottom: 4px; font: 700 17px/1.1 var(--font-display); }
+  .story .new .hero h3 { font-size: 54px; }
+  .story .new .hero p { font-size: 22px; }
+  .story .new .cta { font-size: 20px; padding: 16px 24px; }
+  .story .new .card { font-size: 18px; }
+  .story .new .card b { font-size: 22px; }
+  .story .old h3 { font-size: 44px; }
+  .story .old p { font-size: 19px; }
+  .story .old .img { height: 170px; }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <h1 class="title">Your website should get you work, <span>not embarrass you.</span></h1>
+
+  <div class="pair">
+    <div class="panel">
+      <div class="tag tag--before">Before</div>
+      <div class="screen"><div class="old">
+        <h3>Example Harvesting</h3>
+        <p class="welcome">Welcome to our website!!! Best viewed in Internet Explorer</p>
+        <div class="bar"><a>Home</a> | <a>About Us</a> | <a>Services</a> | <a>Links</a> | <a>Guestbook</a></div>
+        <div class="img">image not found</div>
+        <p>Example Harvesting has been providing quality harvesting services for many years. We pride ourselves on our service. Please see our services page for more information about our services and contact us for more information.</p>
+        <span class="construction">PAGE UNDER CONSTRUCTION</span>
+        <div class="counter">You are visitor no. 004817</div>
+      </div></div>
+    </div>
+    <div class="panel">
+      <div class="tag tag--after">After</div>
+      <div class="screen"><div class="new">
+        <div class="nav"><b>Example Harvesting</b><span>Book a harvest</span></div>
+        <div class="hero">
+          <h3>Cane harvesting across the Herbert.</h3>
+          <p>Green-cane harvesting and haul-out from Ingham to Forrest Beach. Check the season’s dates and book your block in two minutes.</p>
+          <span class="cta">Book a harvest</span>
+        </div>
+        <div class="grid">
+          <div class="card"><b>Harvesting</b>Two crews, green-cane, day and night shifts</div>
+          <div class="card"><b>Haul-out</b>Bins to the siding, tracked by the hour</div>
+          <div class="card"><b>Area</b>Ingham, Halifax, Macknade, Forrest Beach</div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <p class="offer">Business website, live in 10 days.<small>A$1,490 fixed, no GST. Built in Ingham.</small></p>
+    <span class="site">dkvb.dev</span>
+    <p class="note">Concept mockup. Example Harvesting isn’t a real business.</p>
+  </div>
+</div>
+<script>
+  if (/[?&]format=story\b/.test(location.search)) document.documentElement.classList.add('story');
+</script>
+</body>
+</html>

@@ -37,11 +37,12 @@
 <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()">
 <meta http-equiv="Content-Security-Policy" content="
   default-src 'self';
-  script-src 'self' 'unsafe-inline';
+  script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.googleadservices.com https://*.doubleclick.net https://www.google.com https://connect.facebook.net;
   style-src 'self' 'unsafe-inline';
   font-src 'self';
-  img-src 'self' https://dkvb.dev data:;
-  connect-src 'self' https://formspree.io;
+  img-src 'self' https://dkvb.dev data: https://*.google-analytics.com https://*.googletagmanager.com https://*.doubleclick.net https://www.googleadservices.com https://www.google.com https://www.google.com.au https://www.facebook.com;
+  connect-src 'self' https://formspree.io https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.doubleclick.net https://www.googleadservices.com https://www.google.com https://www.google.com.au https://pagead2.googlesyndication.com https://www.facebook.com https://connect.facebook.net;
+  frame-src https://td.doubleclick.net https://www.googletagmanager.com;
   base-uri 'self';
   object-src 'none';
   form-action 'self' https://formspree.io;
@@ -206,7 +207,7 @@
         <div><dt>Replies</dt><dd>Usually within one business day</dd></div>
       </dl>
     </div>
-    <form id="contactForm">
+    <form id="contactForm" action="https://formspree.io/f/mkoyqapk" method="POST" data-lead-form>
       <div class="form-group">
           <label for="fname">Your name</label>
           <input type="text" id="fname" name="name" placeholder="Jane Smith" maxlength="80" autocomplete="name" required>
@@ -268,6 +269,7 @@
         <li><a href="https://github.com/DanielvanBlerk-dev" target="_blank" rel="noopener noreferrer">GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/daniel-van-blerk-b03007448/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
         <li><a href="sugar-industry.html">Sugar industry</a></li>
+        <li><a href="website.html">Business website package</a></li>
       </ul>
       <ul class="footer-legal" aria-label="Legal">
         <li><a href="privacy.html">Privacy</a></li>
@@ -288,19 +290,6 @@ const observer = new IntersectionObserver(entries => {
 }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 reveals.forEach(r => observer.observe(r));
 
-document.getElementById('contactForm').addEventListener('submit', async function(e) {
-  e.preventDefault();
-  const btn = this.querySelector('.btn-submit');
-  btn.textContent = 'Sending…'; btn.disabled = true;
-  try {
-    const res = await fetch('https://formspree.io/f/mkoyqapk', {
-      method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(this)
-    });
-    if (res.ok) { document.getElementById('formError').hidden = true; document.getElementById('formSuccess').classList.add('visible'); this.reset(); }
-    else { document.getElementById('formError').hidden = false; }
-  } catch { document.getElementById('formError').hidden = false; }
-  btn.textContent = 'Send message'; btn.disabled = false;
-});
 </script>
 
 <!-- MODAL -->
@@ -370,7 +359,9 @@ document.getElementById('modalScrollRight').addEventListener('click', () => {
   scrollTrack.scrollBy({ left: scrollTrack.clientWidth * 0.6, behavior: 'smooth' });
 });
 </script>
+<script src="assets/tracking.js" defer></script>
 <script src="assets/site.js" defer></script>
+<script src="assets/leads.js" defer></script>
 <script src="assets/mailing-list.js" defer></script>
 </body>
 </html>
