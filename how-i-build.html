@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How I build it | dkvb.dev</title>
+<meta name="description" content="The tools and methods behind dkvb.dev websites, Android apps, back ends and designs, for anyone who wants to check the technical side.">
+<meta name="author" content="Daniel van Blerk">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0d1610">
+<link rel="canonical" href="https://dkvb.dev/how-i-build.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dkvb.dev/how-i-build.html">
+<meta property="og:title" content="How I build it, dkvb.dev">
+<meta property="og:description" content="The tools and methods behind the work, for anyone who wants to check.">
+<meta property="og:image" content="https://dkvb.dev/og-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_AU">
+<meta property="og:site_name" content="dkvb.dev">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://dkvb.dev/how-i-build.html">
+<meta name="twitter:image" content="https://dkvb.dev/og-preview.png">
+<meta name="twitter:title" content="How I build it, dkvb.dev">
+<meta name="twitter:description" content="The tools and methods behind the work, for anyone who wants to check.">
+<meta name="geo.region" content="AU-QLD">
+<meta name="geo.position" content="-19.2576;146.8178">
+<meta name="ICBM" content="-19.2576, 146.8178">
+<meta name="geo.placename" content="Herbert River Region, Queensland, Australia">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="favicon.ico">
+<meta name="google-site-verification" content="lRfXqEsO768V_a0W93cNCboDo1KRAW9qE23GHBty0Og" />
+
+<!-- ── SECURITY ── -->
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()">
+<meta http-equiv="Content-Security-Policy" content="
+  default-src 'self';
+  script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.googleadservices.com https://*.doubleclick.net https://www.google.com https://connect.facebook.net;
+  style-src 'self' 'unsafe-inline';
+  font-src 'self';
+  img-src 'self' https://dkvb.dev data: https://*.google-analytics.com https://*.googletagmanager.com https://*.doubleclick.net https://www.googleadservices.com https://www.google.com https://www.google.com.au https://www.facebook.com;
+  connect-src 'self' https://formspree.io https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.doubleclick.net https://www.googleadservices.com https://www.google.com https://www.google.com.au https://pagead2.googlesyndication.com https://www.facebook.com https://connect.facebook.net;
+  frame-src https://td.doubleclick.net https://www.googletagmanager.com;
+  base-uri 'self';
+  object-src 'none';
+  form-action 'self' https://formspree.io;
+">
+<link rel="stylesheet" href="assets/dkvb.css">
+<script src="assets/motion.js"></script>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<header class="site-header">
+  <div class="announce"><div class="container"><span>Taking on new work now.</span><span class="announce-aside">Herbert River region, QLD, and remote</span></div></div>
+  <div class="bar">
+    <nav class="container" aria-label="Main">
+      <a class="wordmark" href="index.html" aria-label="dkvb.dev home">dkvb.dev</a>
+      <button class="nav-toggle" id="siteNavToggle" type="button" aria-expanded="false" aria-controls="siteNavMenu">Menu</button>
+      <ul class="nav-links" id="siteNavMenu">
+        <li><a href="index.html#services">Services</a></li>
+        <li><a href="index.html#portfolio">Work</a></li>
+        <li><a href="sugar-industry.html">Sugar industry</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main-content">
+<section class="hero" id="hero">
+  <div class="container">
+    <h1>How I build it.</h1>
+    <p class="lead">You don’t need any of this to hire me. It’s here for anyone who wants to check the technical side, or ask someone who knows to check it for them.</p>
+  </div>
+</section>
+
+<section class="section" id="websites">
+  <div class="container">
+    <div class="head reveal"><h2>Websites</h2><p class="lead"><a class="text-link" href="web-development.html">Back to websites</a></p></div>
+    <dl class="tools">
+      <div><dt>React</dt><dd>Pages built from reusable parts, so they update without a full reload.</dd></div>
+      <div><dt>Next.js</dt><dd>React framework with routing, SSR and performance optimisations built in.</dd></div>
+      <div><dt>TypeScript</dt><dd>Type-safe JavaScript for catching errors early.</dd></div>
+      <div><dt>Semantic HTML &amp; CSS</dt><dd>Semantic markup and hand-written styles, no unnecessary abstractions.</dd></div>
+      <div><dt>Responsive design</dt><dd>Layouts that work on every device, from mobile to ultrawide.</dd></div>
+      <div><dt>Performance</dt><dd>Fast load times and optimised assets, checked with Lighthouse audits.</dd></div>
+      <div><dt>Accessibility</dt><dd>Built to WCAG 2.2 AA guidelines with semantic HTML and ARIA.</dd></div>
+      <div><dt>SEO</dt><dd>Meta tags, structured data, canonical URLs and Search Console setup.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="section" id="android">
+  <div class="container">
+    <div class="head reveal"><h2>Android apps</h2><p class="lead"><a class="text-link" href="android-development.html">Back to android apps</a></p></div>
+    <dl class="tools">
+      <div><dt>Kotlin</dt><dd>Primary language for all Android development: concise, safe and expressive.</dd></div>
+      <div><dt>Firebase</dt><dd>Auth, Firestore, Storage and Analytics, a full backend-as-a-service integration.</dd></div>
+      <div><dt>XML layouts</dt><dd>Traditional view-based UI with fine-grained control over every layout detail.</dd></div>
+      <div><dt>Material Design</dt><dd>Google’s design system, applied for native, polished interfaces.</dd></div>
+      <div><dt>Coroutines</dt><dd>Asynchronous work done right: smooth, non-blocking background tasks.</dd></div>
+      <div><dt>Glide</dt><dd>Efficient image loading and caching for smooth media display.</dd></div>
+      <div><dt>Room DB</dt><dd>Local SQLite database with a clean abstraction layer for offline-first apps.</dd></div>
+      <div><dt>Retrofit</dt><dd>Type-safe HTTP client for clean REST API integration.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="section" id="back-ends">
+  <div class="container">
+    <div class="head reveal"><h2>Back ends and databases</h2><p class="lead"><a class="text-link" href="backend-development.html">Back to back ends and databases</a></p></div>
+    <dl class="tools">
+      <div><dt>Authentication &amp; authorisation</dt><dd>Secure login flows with Firebase Auth: email and password, Google Sign-In and custom tokens.</dd></div>
+      <div><dt>Security</dt><dd>Firestore security rules, server-side validation and access control that keep data safe.</dd></div>
+      <div><dt>Databases</dt><dd>Firestore (NoSQL), Room DB (SQLite) and relational design, the right tool for the use case.</dd></div>
+      <div><dt>Data modelling</dt><dd>Collections, documents and relationships structured for clear, efficient queries.</dd></div>
+      <div><dt>API design</dt><dd>Clean REST APIs with predictable endpoints, consistent errors and clear contracts.</dd></div>
+      <div><dt>Real-time systems</dt><dd>Firestore live listeners and WebSocket-style sync that reach every client at once.</dd></div>
+      <div><dt>API integration</dt><dd>Third-party services over REST and SDKs: Retrofit on Android, fetch and axios on the web.</dd></div>
+      <div><dt>Debugging &amp; diagnosis</dt><dd>Root-cause analysis across Firestore, auth flows and network layers.</dd></div>
+      <div><dt>File storage</dt><dd>Firebase Storage for user content: images, avatars and documents.</dd></div>
+      <div><dt>Email</dt><dd>Transactional email through Formspree, EmailJS and Firebase Extensions.</dd></div>
+      <div><dt>Node.js</dt><dd>Lightweight server-side logic and API endpoints for custom functions and middleware.</dd></div>
+      <div><dt>Serverless architecture</dt><dd>Firebase Cloud Functions: back-end logic that scales with no server to manage.</dd></div>
+      <div><dt>DevOps &amp; deployment</dt><dd>GitHub Pages, Firebase Hosting and CI/CD pipelines, from code to production.</dd></div>
+      <div><dt>Payment processing</dt><dd>Stripe integration for one-time purchases, subscriptions and webhooks.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="section" id="design">
+  <div class="container">
+    <div class="head reveal"><h2>App and web design</h2><p class="lead"><a class="text-link" href="ui-ux-design.html">Back to app and web design</a></p></div>
+    <dl class="tools">
+      <div><dt>Figma</dt><dd>End-to-end design: wireframes, components, prototypes and handoff specs.</dd></div>
+      <div><dt>Material You</dt><dd>Google’s adaptive design system, applied with care for Android interfaces.</dd></div>
+      <div><dt>Wireframing</dt><dd>Low and mid-fidelity wireframes to test structure before visual design begins.</dd></div>
+      <div><dt>Prototyping</dt><dd>Interactive prototypes for user testing and stakeholder walkthroughs.</dd></div>
+      <div><dt>Colour systems</dt><dd>Accessible, themeable palettes, including custom theme engines like Skills United’s 8-colour system.</dd></div>
+      <div><dt>Typography</dt><dd>Type pairings, hierarchy and spacing that make interfaces readable.</dd></div>
+      <div><dt>Design systems</dt><dd>Reusable component libraries that keep design consistent at scale.</dd></div>
+      <div><dt>Accessibility</dt><dd>Contrast ratios, touch targets and inclusive patterns built in from the start.</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer" role="contentinfo">
+  <div class="container">
+    <p class="foot-statement">Based on the Herbert. Happy to work with you wherever you are.</p>
+    <div class="foot-links">
+      <ul aria-label="Elsewhere">
+        <li><a href="https://github.com/DanielvanBlerk-dev" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/daniel-van-blerk-b03007448/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="sugar-industry.html">Sugar industry</a></li>
+        <li><a href="website.html">Get Found Locally</a></li>
+        <li><a href="how-i-build.html" aria-current="page">How I build it</a></li>
+      </ul>
+      <ul class="footer-legal" aria-label="Legal">
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="terms.html">Terms</a></li>
+        <li><a href="refund-policy.html">Refunds</a></li>
+        <li><a href="cookies.html">Cookies</a></li>
+        <li><button type="button" class="cookie-settings-link" data-cookie-settings>Cookie settings</button></li>
+      </ul>
+    </div>
+    <p class="foot-copy">© 2026 dkvb.dev. Built with HTML, CSS and JavaScript.</p>
+  </div>
+</footer>
+
+<script>
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+reveals.forEach(r => observer.observe(r));
+
+</script>
+
+<script src="assets/tracking.js" defer></script>
+<script src="assets/site.js" defer></script>
+<script src="assets/mailing-list.js" defer></script>
+</body>
+</html>

@@ -662,3 +662,26 @@ html:not(.js) .loop-toggle { display: none; }
 @media (max-width: 40rem) {
   .get-grid, .steps--5 { grid-template-columns: minmax(0, 1fr); }
 }
+/* Homepage packages: what you get, the price and how to buy */
+.packages { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap-columns); }
+.package { display: flex; flex-direction: column; gap: var(--space-sm); padding: var(--space-lg); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper-2); }
+.package--lead { grid-column: span 3; border: 2px solid var(--color-accent); }
+.package h3 { font-size: var(--text-2xl); }
+.package-price { font: 700 var(--text-2xl)/1 var(--font-display); color: var(--color-accent); }
+.package-price small { font: 400 var(--text-sm)/1 var(--font-body); color: var(--color-muted); }
+.package > p:not(.package-price) { color: var(--color-ink-2); }
+.package ul { margin: 0; padding-left: 1.1em; color: var(--color-ink-2); }
+.package li::marker { color: var(--color-accent); }
+.package .text-link { margin-top: auto; align-self: flex-start; }
+.buy-steps { margin: var(--space-2xl) 0 0; padding: 0; list-style: none; counter-reset: buy; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap-columns); }
+.buy-steps li { counter-increment: buy; padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); color: var(--color-ink-2); }
+.buy-steps li::before { content: counter(buy); display: block; margin-bottom: var(--space-xs); font: 700 var(--text-xl)/1 var(--font-display); color: var(--color-muted); }
+.buy-steps b { color: var(--color-ink); }
+@media (max-width: 60rem) {
+  .packages, .buy-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .package--lead { grid-column: span 2; }
+}
+@media (max-width: 40rem) {
+  .packages, .buy-steps { grid-template-columns: minmax(0, 1fr); }
+  .package--lead { grid-column: auto; }
+}
